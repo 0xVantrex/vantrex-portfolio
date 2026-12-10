@@ -1,6 +1,6 @@
 export const profile = {
   displayName: "Callagan",
-  handle: "callagan.me",
+  handle: "callagan.tech",
   headline: ["I build web apps that are", "secure", "by design."],
   subline: "Full-stack engineer who thinks like an attacker. MERN, PHP and Django apps built to ship and built to hold up.",
   email: "TODO@email.com",
