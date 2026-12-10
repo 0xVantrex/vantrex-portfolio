@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-secondary: #050807;
+  --color-primary: #e6fff3;
+  --color-accent: #00ff9c;
+  --color-cyan: #22d3ee;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-secondary text-primary font-sans antialiased;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes type-line {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.float-laptop {
+  animation: float 6s ease-in-out infinite;
+}
+.float-card-a {
+  animation: float 5s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+.float-card-b {
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+.float-card-c {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: 1.4s;
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.7s ease-out forwards;
+}
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.2s; }
+.fade-up-d3 { animation-delay: 0.3s; }
+.fade-up-d4 { animation-delay: 0.4s; }
+.fade-up-d5 { animation-delay: 0.5s; }
+
+.type-line {
+  opacity: 0;
+  animation: type-line 0.35s ease-out forwards;
+}
+
+.cursor-blink {
+  animation: blink-cursor 1s steps(1, end) infinite;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .fade-up, .type-line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
