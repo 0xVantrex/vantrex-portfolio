@@ -22,6 +22,12 @@ const Navbar = () => {
 
     if (sections.length === 0) return;
 
+    const setActiveByScroll = () => {
+      if (window.scrollY < 80) {
+        setActive('home');
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -30,11 +36,17 @@ const Navbar = () => {
           }
         });
       },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', setActiveByScroll, { passive: true });
+    setActiveByScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', setActiveByScroll);
+    };
   }, []);
 
   return (
